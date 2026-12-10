@@ -801,7 +801,9 @@ function submit(){
       + (miss.length ? '你做到的题全对。' : '25 题全对。这一套不用精听，明天换下一套，直接进第二轮。') + '</p>';
   } else if (miss.length){
     h += '<p class="dim" style="margin:16px 0 0">先把 <b>' + missTxt + '</b> 听完。没播的段落不计入下面统计——现在推「哪段最差」，推出来的只会是「哪段没听」。</p>'
-      + (hasDrill ? '<a class="golink" href="' + SID + '_Section' + miss[0] + '.html" style="border-color:var(--blue);background:var(--blue-soft)">▶ 去听 Section ' + miss[0] + '</a>' : '');
+      + (hasDrill
+          ? '<a class="golink" href="' + SID + '_Section' + miss[0] + '.html" style="border-color:var(--blue);background:var(--blue-soft)">▶ 去听 Section ' + miss[0] + '</a>'
+          : '<p class="dim" style="margin:8px 0 0">这套没有单段页，重新打开整套页从头听一遍。</p>');
   } else {
     h += '<p class="dim" style="margin:16px 0 0">接下来做这一步，只做这一步：错得最多的是 <b>Section ' + worst
       + '</b>（' + per[wi] + '/' + wt[wi] + '，错 ' + wn[wi] + ' 题）。</p>'
@@ -811,7 +813,7 @@ function submit(){
       + (hasDrill
           ? '<a class="golink" href="' + SID + '_Section' + worst + '.html?jt=1&st=3" style="border-color:var(--blue);background:var(--blue-soft)">🎧 精听 Section ' + worst + ' 的 3 句（约 10 分钟）</a>'
             + '<a class="golink" href="' + SID + '_Section' + worst + '.html">看这一段原文与逐句解析</a>'
-          : '<p class="dim" style="margin:10px 0 0">这一套暂时只有整套页，还没有逐句精听页——错题先看下面的解析和答案。</p>');
+          : '<p class="dim" style="margin:10px 0 0">这一套暂时只有整套页，没有逐句精听页，也没做逐题解析——错题请对照上面「你选 X · 正确 Y」回原文找依据。</p>');
   }
 
   if (shown.length){
