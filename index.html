@@ -330,7 +330,7 @@ a.it.now .tx{font-weight:700;color:var(--green)}
 
 <details class="fold">
   <summary><span>更多入口</span><span class="cnt">9 个</span></summary>
-  <a class="it" href="listen-set.html"><span class="no">L</span><span class="tx">整套听力连做<span class="tag">13 套 · A→B→C 不暂停</span></span><span class="ar">›</span></a>
+  <a class="it" href="listen-set.html"><span class="no">L</span><span class="tx">整套听力连做<span class="tag">16 套 · A→B→C 不暂停</span></span><span class="ar">›</span></a>
   <a class="it" href="writing.html"><span class="no">W</span><span class="tx">写作与翻译<span class="tag">18 套写作 · 18 套翻译</span></span><span class="ar">›</span></a>
   <a class="it" href="reading.html"><span class="no">R</span><span class="tx">仔细阅读<span class="tag">8 套 16 篇 · 逐题解析</span></span><span class="ar">›</span></a>
   <a class="it" href="records.html"><span class="no">R</span><span class="tx">我的记录<span class="tag">回执 · 归因 · 云端</span></span><span class="ar">›</span></a>
@@ -429,7 +429,7 @@ var TL = [  {f:"trans-2025-12-1.html",d:"2025年12月 第1套"},
   {f:"trans-2022-12-1.html",d:"2022年12月 第1套"},
   {f:"trans-2022-12-2.html",d:"2022年12月 第2套"},
   {f:"trans-2022-06-1.html",d:"2022年6月 第1套"}];
-var RL = [{f:"read-2025-12-1.html"},{f:"read-2025-06-2.html"},{f:"read-2025-06-1.html"},{f:"read-2024-06-1.html"},{f:"read-2023-12-1.html"},{f:"read-2023-06-1.html"},{f:"read-2023-06-2.html"},{f:"read-2022-12-1.html"}];
+var RL = [{f:"read-2026-06-3.html"},{f:"read-2026-06-2.html"},{f:"read-2026-06-1.html"},{f:"read-2025-12-1.html"},{f:"read-2025-06-2.html"},{f:"read-2025-06-1.html"},{f:"read-2024-06-1.html"},{f:"read-2023-12-1.html"},{f:"read-2023-06-1.html"},{f:"read-2023-06-2.html"},{f:"read-2022-12-1.html"}];
 var ML = [{f:"matching-2025-12-1.html",d:"2025年12月 第1套"},{f:"matching-2025-06-2.html",d:"2025年6月 第2套"},
           {f:"matching-2025-06-1.html",d:"2025年6月 第1套"},{f:"matching-2024-06-1.html",d:"2024年6月 第1套"},
           {f:"matching-2023-12-1.html",d:"2023年12月 第1套"},{f:"matching-2023-06-1.html",d:"2023年6月 第1套"},
@@ -739,7 +739,7 @@ function renderTasks(){
        听 力：A→B→C 整套连做 22′ + 交卷看分段 5′ + 精听错最多那段 3 句 10′ = 37′
        副 项：二 仔细阅读 25′ · 四 长篇匹配 20′ · 日 写译 25′；周一、周三只做听力
        周五、周六休息。
-       旧版一天一段 C（30′）+ 回炉 12′，一周只走 2 段；现在一天一套，13 套两周半走完第一轮，
+       旧版一天一段 C（30′）+ 回炉 12′，一周只走 2 段；现在一天一套，16 套三周出头走完第一轮，
        第二轮从第 1 套重做——同一个音频听第二遍，这才是「整篇重复」。 */
   var kind = 'listen';                              /* 听力每天都有，不再按星期切 */
   var side = (wd === 2) ? 'read' : (wd === 4) ? 'match' : (wd === 0) ? 'write' : '';
@@ -800,11 +800,11 @@ function renderTasks(){
   for (var _wi=0; !wpCur && _wi<wArr.length; _wi++){ if (!_doneOf(wArr[_wi].f)){ wpCur = wArr[_wi]; break; } }
   if (!wpCur) wpCur = wArr[0];
 
-  /* ── 整套听力：13 套真题，A+B+C 一次连做 ──
+  /* ── 整套听力：16 套真题，A+B+C 一次连做 ──
      以前是一天一段 Section C，一周只走 2 段，等于每套全新、从不回头。
-     现在一天一整套：13 套两周半走完第一轮，第 14 天从第 1 套重做第二轮——
+     现在一天一整套：16 套三周出头走完第一轮，第 17 天从第 1 套重做第二轮——
      同一个音频听第二遍，才知道「上次没听出来的，这次听出来了没有」。 */
-  var SLIST = ['2022-12-1','2022-12-2','2023-06-1','2023-06-2','2023-12-1','2023-12-2',
+  var SLIST = ['2026-06-1','2026-06-2','2025-12-2','2022-12-1','2022-12-2','2023-06-1','2023-06-2','2023-12-1','2023-12-2',
                '2024-06-1','2024-06-2','2024-12-1','2024-12-2','2025-06-1','2025-06-2','2025-12-1'];
   function _setRec(id){
     try{ return JSON.parse(localStorage.getItem('cet4_set_' + id) || 'null'); }catch(e){ return null; }
@@ -819,7 +819,7 @@ function renderTasks(){
   for (var _sj = 0; _sj < SLIST.length && !setid; _sj++){
     if (!_setRec(SLIST[_sj])) setid = SLIST[_sj];
   }
-  /* 13 套全做过 → 第二轮，从最久没做的那套开始 */
+  /* 16 套全做过 → 第二轮，从最久没做的那套开始 */
   if (!setid){
     var _old = Infinity;
     for (var _sk = 0; _sk < SLIST.length; _sk++){
@@ -830,7 +830,7 @@ function renderTasks(){
   if (!setid) setid = SLIST[0];
   setIdx = SLIST.indexOf(setid);
   setRec = _setRec(setid);
-  /* 轮次：13 套全做过才算第二轮。
+  /* 轮次：16 套全做过才算第二轮。
      旧版看「这套的记录是不是今天写的」——第二轮当天交完卷再刷新，就退回「第 1 轮」，
      显示和实际对不上。轮次是全局状态，不看单套的日期。 */
   var _allDone = true;
@@ -964,7 +964,7 @@ function renderTasks(){
       {n:'③', t:'收生词', d:'只收反复出现的词，最多 3 个。不抄整句、不背单词书。', m:'2′'}
     ];
     tHtml += '<div class="steps">'
-      + '<div class="shd"><div><b>今天 · 仔细阅读 1 套（两篇 10 题）</b><div class="sdt">'+rd.f.replace('read-','').replace('.html','')+'　·　第 '+(RL.indexOf(rd)+1)+'/'+RL.length+' 套'+((_dod.read===rd.f||_doneToday(rd.f))?'　·　今天已提交':'')+(SHORT?'　·　短版':'')+'</div></div>'
+      + '<div class="shd"><div><b>今天 · 仔细阅读 1 套</b><div class="sdt">'+rd.f.replace('read-','').replace('.html','')+'　·　第 '+(RL.indexOf(rd)+1)+'/'+RL.length+' 套'+((_dod.read===rd.f||_doneToday(rd.f))?'　·　今天已提交':'')+(SHORT?'　·　短版':'')+'</div></div>'
       + '<div class="smin">'+(SHORT?'约 20 分钟':'25 分钟')+'</div></div>'
       + rsteps.map(function(x, i){ return _stepRow('r'+(i+1), x, rd.f, i===0 && _doneToday(rd.f), _doneToday(rd.f), i===0 && !_doneToday(rd.f)); }).join('')
       + '</div>'
