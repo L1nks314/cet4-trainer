@@ -268,7 +268,7 @@ body.penon input,body.penon textarea{-webkit-user-select:text;user-select:text;t
 <div class="tip">阅读考的不是"读懂全文"，是 <b>定位能力 + 同义替换识别</b>。
   每题解析都给了<b>原文定位句</b>和<b>替换对照</b>，做完务必回去对照。</div>
 </div>
-<div class="card split" id="p1">
+<div class="card" id="p1">
 <div class="chead"><h2>第 1 篇 · 第 46–50 题</h2>
 <span class="cmeta">8 段 · 5 题</span></div>
 <div class="tabs"><button class="tab on" data-panel="p1-read">原文</button>
@@ -330,6 +330,16 @@ document.querySelectorAll('.tab').forEach(function(t){
        会把页面留在新内容之外，用户看到的就是一片空白。切完校正一次：
        位置越界或跳得过远，就回到这张卡的顶部。 */
     var fix = function(){
+      /* 点「答题」时，题目排在卡片头部和提示文字下面，横屏手机上首屏
+         一个字都看不到，看着像空白页 —— 直接把位置落到第一题。 */
+      if (pid.slice(-5) === '-quiz' || pid.slice(-4) === '-ana'){
+        var host = document.getElementById(pid);
+        var anchor = host && host.querySelector(pid.slice(-5) === '-quiz' ? '.q' : '.ana');
+        if (anchor){
+          window.scrollTo(0, Math.max(0, anchor.getBoundingClientRect().top + window.scrollY - 12));
+          return;
+        }
+      }
       var max = document.documentElement.scrollHeight - window.innerHeight;
       if (window.scrollY > max - 24 || Math.abs(window.scrollY - before) > 400){
         var top = box.getBoundingClientRect().top + window.scrollY - 10;
@@ -1789,7 +1799,7 @@ header.ph>p b,header.ph>p strong{color:rgba(255,255,255,.95);font-weight:600;}
 })();
 </script>
 <!-- __ANS_SNAP_END__ -->
-<script src="goal.js?v=2"></script>
+<script src="goal.js?v=3"></script>
 
 <!-- READ_ANA_V1_START -->
 <style>
